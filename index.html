@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Pratik Kalel · Portfolio</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#0b0b0b;color:#e0e0e0;line-height:1.7}
+a{color:#7ec8a4;text-decoration:none}
+a:hover{text-decoration:underline}
+
+nav{position:sticky;top:0;z-index:100;background:rgba(11,11,11,0.95);backdrop-filter:blur(10px);border-bottom:0.5px solid #222;display:flex;justify-content:center;gap:0;padding:0;overflow-x:auto}
+nav a{font-size:12.5px;color:#777;font-weight:500;letter-spacing:0.06em;padding:14px 16px;white-space:nowrap;transition:color 0.2s;border-bottom:2px solid transparent}
+nav a:hover{color:#e0e0e0;text-decoration:none;border-bottom-color:#7ec8a4}
+
+section{padding:5rem 1.5rem;max-width:860px;margin:0 auto}
+.section-label{font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#7ec8a4;margin-bottom:2.5rem;font-weight:600;display:flex;align-items:center;gap:10px}
+.section-label::after{content:'';flex:1;height:0.5px;background:#1e1e1e}
+
+/* HERO */
+.hero{position:relative;padding-top:7rem;padding-bottom:6rem;overflow:hidden}
+.hero-photo-bg{position:absolute;right:-40px;top:50%;transform:translateY(-50%);width:320px;height:380px;border-radius:18px;overflow:hidden;opacity:0.18;pointer-events:none}
+.hero-photo-bg img{width:100%;height:100%;object-fit:cover}
+.hero-photo-placeholder{width:100%;height:100%;background:linear-gradient(135deg,#1a2a20 0%,#0f1f17 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:0.5px dashed #2a4a35;border-radius:18px}
+.hero-photo-placeholder span{font-size:13px;color:#3a6a50;text-align:center;padding:0 1rem;line-height:1.6}
+.hero-content{position:relative;z-index:2}
+.hero-greeting{font-size:14px;color:#555;margin-bottom:0.5rem;letter-spacing:0.05em}
+.hero h1{font-size:clamp(2.4rem,6vw,4rem);font-weight:700;line-height:1.1;color:#fff;margin-bottom:0.5rem}
+.hero h1 .accent{color:#7ec8a4}
+.hero-role{font-size:15px;color:#777;margin-bottom:1.5rem;font-weight:400;letter-spacing:0.02em}
+.hero-bio{font-size:16px;color:#999;max-width:560px;line-height:1.85;margin-bottom:2rem}
+.hero-links{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:10px 22px;border-radius:8px;font-size:13.5px;font-weight:500;cursor:pointer;transition:all 0.2s;letter-spacing:0.02em}
+.btn-primary{background:#7ec8a4;color:#0b0b0b;border:none}
+.btn-primary:hover{background:#5db88e;text-decoration:none;color:#0b0b0b}
+.btn-outline{background:transparent;color:#ccc;border:0.5px solid #333}
+.btn-outline:hover{border-color:#7ec8a4;color:#7ec8a4;text-decoration:none}
+
+/* RESEARCH */
+.research-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+@media(max-width:600px){.research-grid{grid-template-columns:1fr}}
+.res-card{background:#111;border:0.5px solid #222;border-radius:14px;padding:1.5rem;transition:border-color 0.2s}
+.res-card:hover{border-color:#7ec8a450}
+.res-icon{font-size:22px;margin-bottom:12px}
+.res-card h3{font-size:15px;font-weight:600;color:#e8e8e8;margin-bottom:8px}
+.res-card p{font-size:13.5px;color:#888;line-height:1.75}
+
+/* TIMELINE */
+.timeline{border-left:1px solid #1e1e1e;padding-left:2rem;margin-left:6px}
+.tl-item{position:relative;margin-bottom:3rem}
+.tl-dot{position:absolute;left:-2.55rem;top:5px;width:10px;height:10px;border-radius:50%;background:#7ec8a4;border:2px solid #0b0b0b;outline:1px solid #7ec8a430}
+.tl-date{font-size:11.5px;color:#7ec8a4;font-weight:600;margin-bottom:4px;letter-spacing:0.06em;text-transform:uppercase}
+.tl-title{font-size:16px;font-weight:600;color:#e8e8e8;margin-bottom:2px}
+.tl-sub{font-size:13px;color:#666;margin-bottom:10px}
+.tl-desc{font-size:14px;color:#999;line-height:1.75}
+.tl-desc ul{padding-left:1.2rem;margin-bottom:10px}
+.tl-desc li{margin-bottom:6px}
+.tl-tag{display:inline-block;font-size:11px;background:#1a1a1a;border:0.5px solid #2a2a2a;color:#999;border-radius:6px;padding:2px 9px;margin:3px 4px 3px 0}
+.tl-links{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+.tl-link-placeholder{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#555;background:#141414;border:0.5px dashed #2a2a2a;border-radius:7px;padding:5px 12px}
+
+.paper-box{background:#111;border:0.5px solid #222;border-radius:12px;padding:1.1rem 1.25rem;margin-top:12px}
+.paper-box-label{font-size:11px;color:#7ec8a4;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;margin-bottom:6px}
+.paper-box p{font-size:13px;color:#888;line-height:1.65;font-style:italic}
+.paper-link{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#7ec8a4;margin-top:8px;background:#0f1f17;border:0.5px solid #1a3a28;border-radius:6px;padding:4px 10px}
+
+/* SKILLS */
+.skills-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem}
+.skill-card{background:#111;border:0.5px solid #222;border-radius:12px;padding:1.25rem}
+.skill-card h4{font-size:12px;color:#7ec8a4;font-weight:600;margin-bottom:12px;letter-spacing:0.08em;text-transform:uppercase}
+.tag{display:inline-block;font-size:12px;color:#aaa;background:#181818;border:0.5px solid #2a2a2a;border-radius:6px;padding:3px 10px;margin:3px 3px 3px 0}
+
+/* WRITING */
+.writing-card{background:#111;border:0.5px solid #222;border-radius:14px;padding:1.5rem;margin-bottom:1rem;display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;transition:border-color 0.2s}
+.writing-card:hover{border-color:#7ec8a450}
+.writing-card h3{font-size:15px;font-weight:600;color:#e8e8e8;margin-bottom:6px}
+.writing-card p{font-size:13.5px;color:#888;line-height:1.7}
+.writing-badge{font-size:11px;background:#1a2a20;border:0.5px solid #2a4a35;color:#7ec8a4;border-radius:6px;padding:3px 10px;white-space:nowrap;margin-top:4px}
+
+/* EXTRACURRICULAR */
+.ec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem}
+.ec-card{background:#111;border:0.5px solid #222;border-radius:14px;overflow:hidden;transition:border-color 0.2s}
+.ec-card:hover{border-color:#7ec8a450}
+.ec-img{width:100%;height:160px;display:flex;align-items:center;justify-content:center;font-size:38px;background:#141414;position:relative}
+.ec-img-placeholder{position:absolute;bottom:8px;right:8px;font-size:10px;color:#2a4a35;background:#0f1f17;border:0.5px dashed #2a4a35;border-radius:5px;padding:2px 7px}
+.ec-body{padding:1rem 1.25rem}
+.ec-category{font-size:11px;color:#7ec8a4;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:6px}
+.ec-body h3{font-size:14.5px;font-weight:600;color:#e0e0e0;margin-bottom:6px}
+.ec-body p{font-size:13px;color:#888;line-height:1.65}
+.ec-date{font-size:12px;color:#444;margin-top:8px}
+
+/* ACHIEVEMENTS */
+.achieve-list{list-style:none}
+.achieve-list li{display:flex;gap:14px;align-items:flex-start;padding:1.1rem 0;border-bottom:0.5px solid #171717}
+.ach-num{font-size:13px;font-weight:700;color:#7ec8a430;min-width:24px;padding-top:2px}
+.ach-text{font-size:15px;color:#bbb;line-height:1.65}
+.ach-text strong{color:#e8e8e8;font-weight:600}
+
+/* CONTACT */
+.contact-wrap{background:#111;border:0.5px solid #222;border-radius:18px;padding:3rem;text-align:center}
+.contact-wrap h2{font-size:26px;font-weight:700;color:#fff;margin-bottom:12px}
+.contact-wrap p{color:#888;font-size:15px;max-width:440px;margin:0 auto 2rem;line-height:1.8}
+.contact-chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:1.5rem}
+.chip{display:flex;align-items:center;gap:8px;background:#181818;border:0.5px solid #2a2a2a;border-radius:10px;padding:10px 18px;font-size:13px;color:#bbb}
+
+footer{text-align:center;padding:2.5rem;font-size:12.5px;color:#383838;border-top:0.5px solid #171717}
+html{scroll-behavior:smooth}
+
+.placeholder-note{font-size:12px;color:#3a5a45;background:#0a1a10;border:0.5px dashed #1a3a28;border-radius:8px;padding:8px 14px;margin-top:10px;display:inline-block}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#research">Research</a>
+  <a href="#experience">Experience</a>
+  <a href="#skills">Skills</a>
+  <a href="#writing">Writing</a>
+  <a href="#extracurricular">Extracurricular</a>
+  <a href="#achievements">Achievements</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-photo-bg">
+    <!--
+      TO ADD YOUR PHOTO:
+      Replace the div below with:
+      <img src="YOUR_PHOTO_URL_HERE" alt="Pratik Kalel" />
+    -->
+    <div class="hero-photo-placeholder">
+      <span style="font-size:32px">🧑‍🔬</span>
+      <span>Replace with<br>your photo</span>
+    </div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-greeting">hello, i am</div>
+    <h1><span class="accent">Pratik Kalel.</span></h1>
+    <div class="hero-role">BS-MS Biology · NISER Bhubaneswar · Curious about everything</div>
+    <p class="hero-bio">I spend my days asking questions life hasn't answered yet — how did membranes first form on early Earth? How do cells sense and respond to their environment? When I'm not in the lab, I'm pointing a telescope at Jupiter, hiking somewhere quiet, or playing the flute badly but happily.</p>
+    <div class="hero-links">
+      <a class="btn btn-primary" href="mailto:kalelpratik.p@niser.ac.in">Get in touch</a>
+      <a class="btn btn-outline" href="#research">My research</a>
+      <!-- Replace # with your CV link (Google Drive or Dropbox PDF link) -->
+      <a class="btn btn-outline" href="#">CV ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research">
+  <div class="section-label">Research interests</div>
+  <div class="research-grid">
+    <div class="res-card">
+      <div class="res-icon">🧬</div>
+      <h3>Membrane Biology</h3>
+      <p>How do modern membranes respond to changing environments? I'm curious about the dynamic relationship between the cytosol and the membrane — the pathways and reactions that drive membrane changes.</p>
+    </div>
+    <div class="res-card">
+      <div class="res-icon">🌍</div>
+      <h3>Origins of Life</h3>
+      <p>How did the first living systems emerge on early Earth? I've explored prebiotic vesicle formation, RNA world hypotheses, and the chemistry that may have seeded life's beginnings.</p>
+    </div>
+    <div class="res-card">
+      <div class="res-icon">🔬</div>
+      <h3>Synthetic Biology & Biophysics</h3>
+      <p>Using engineered biological parts and physical principles to ask fundamental questions — particularly around membrane dynamics, organelle evolution, and cellular organisation.</p>
+    </div>
+    <div class="res-card">
+      <div class="res-icon">🔭</div>
+      <h3>Observational Astronomy</h3>
+      <p>From verifying Kepler's third law with Jupiter's moons to operating an 11-inch telescope — I love using minimal tools to ask big questions about the cosmos.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Experience</div>
+  <div class="timeline">
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">May – July 2025</div>
+      <div class="tl-title">Summer Research Intern</div>
+      <div class="tl-sub">Under Dr Sudha Rajamani · Biology Dept., IISER Pune</div>
+      <div class="tl-desc">
+        <p style="margin-bottom:10px;color:#aaa;font-size:14px;">Topic: <em>Prebiotic Reactions that Set the Stage for Origins of Life</em></p>
+        <ul>
+          <li>Explored RNA, vesicle, and metabolism perspectives of astrobiology and the origins of life.</li>
+          <li>Prepared Polyacrylamide Gel Electrophoresis (PAGE) gels and analysed RNA templates using the fluorescent Cy3 tag to visualise molecular patterns.</li>
+          <li>Operated High-Performance Liquid Chromatography (HPLC) with a DNA-PAC column to detect and characterise RNA molecules.</li>
+          <li>Gained hands-on understanding of how early molecular systems may have self-organised before life as we know it.</li>
+        </ul>
+        <div class="paper-box">
+          <div class="paper-box-label">Related papers / reading</div>
+          <p>Rajamani Lab works on prebiotic chemistry — key papers on vesicle formation and RNA in early Earth environments.</p>
+          <!-- Replace # with the actual paper/link URL -->
+          <a href="#" class="paper-link">📄 Add paper link here</a>
+        </div>
+        <div class="tl-links">
+          <!-- Replace # with actual URLs -->
+          <span class="tl-link-placeholder">🔗 Lab website (add link)</span>
+          <span class="tl-link-placeholder">📄 Internship report (add link)</span>
+        </div>
+        <div style="margin-top:10px">
+          <span class="tl-tag">Origins of Life</span>
+          <span class="tl-tag">RNA Biology</span>
+          <span class="tl-tag">HPLC</span>
+          <span class="tl-tag">PAGE</span>
+          <span class="tl-tag">Astrobiology</span>
+          <span class="tl-tag">Vesicle Chemistry</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">Nov – Dec 2024</div>
+      <div class="tl-title">Independent Research Experiment</div>
+      <div class="tl-sub">NISER Astronomy Club · Bhubaneswar</div>
+      <div class="tl-desc">
+        <p style="margin-bottom:10px;color:#aaa;font-size:14px;">Topic: <em>Estimating the Orbital Periods of Jupiter's Galilean Moons and Verifying Kepler's Third Law</em></p>
+        <ul>
+          <li>Designed and executed a low-resource observational astronomy experiment using only a 6-inch telescope and a phone camera.</li>
+          <li>Tracked the positions of Io, Europa, Ganymede, and Callisto across multiple nights to estimate their orbital periods.</li>
+          <li>Compared experimental results with NASA data and achieved remarkably low error margins (0.039%–0.869%).</li>
+          <li>Demonstrated that rigorous science is achievable with minimal equipment — a key philosophy of the project.</li>
+        </ul>
+        <div class="paper-box">
+          <div class="paper-box-label">Competition submission / report</div>
+          <p>Submitted to the IUCAA Pune Astronomy-themed Competition — one of the top two winning experiments.</p>
+          <!-- Replace # with your report/submission link -->
+          <a href="#" class="paper-link">📄 Add report / submission link here</a>
+        </div>
+        <div class="tl-links">
+          <span class="tl-link-placeholder">🔗 NISER Astronomy Club (add link)</span>
+          <span class="tl-link-placeholder">🏆 IUCAA Competition page (add link)</span>
+        </div>
+        <div style="margin-top:10px">
+          <span class="tl-tag">Astronomy</span>
+          <span class="tl-tag">Kepler's Third Law</span>
+          <span class="tl-tag">Observational Science</span>
+          <span class="tl-tag">Low-resource Research</span>
+          <span class="tl-tag">Data Analysis</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">May – July 2024</div>
+      <div class="tl-title">Summer Research Intern</div>
+      <div class="tl-sub">Under Dr Satyaprasad Senanayak · School of Physical Sciences, NISER</div>
+      <div class="tl-desc">
+        <p style="margin-bottom:10px;color:#aaa;font-size:14px;">Topic: <em>Single-Axis Self-Aligning Solar Cell for Efficient Power Generation</em></p>
+        <ul>
+          <li>Designed and built a fully functional solar tracking system using a simple Arduino microcontroller and a servo motor.</li>
+          <li>Programmed Light-Dependent Resistor (LDR) sensors to detect sunlight angle and automatically orient the solar panel for maximum power output.</li>
+          <li>Demonstrated how low-cost embedded systems can improve renewable energy efficiency.</li>
+          <li>Gained practical experience in embedded programming, sensor integration, and hardware prototyping.</li>
+        </ul>
+        <div class="paper-box">
+          <div class="paper-box-label">Code / project files</div>
+          <p>Arduino code and circuit schematics for the solar tracking system.</p>
+          <!-- Replace # with your GitHub or Drive link -->
+          <a href="#" class="paper-link">💻 Add GitHub / code link here</a>
+        </div>
+        <div class="tl-links">
+          <span class="tl-link-placeholder">🔗 Senanayak Lab (add link)</span>
+          <span class="tl-link-placeholder">💻 Project code (add link)</span>
+        </div>
+        <div style="margin-top:10px">
+          <span class="tl-tag">Arduino</span>
+          <span class="tl-tag">Embedded Systems</span>
+          <span class="tl-tag">Renewable Energy</span>
+          <span class="tl-tag">LDR Sensors</span>
+          <span class="tl-tag">Prototyping</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Skills</div>
+  <div class="skills-wrap">
+    <div class="skill-card">
+      <h4>Biology Lab</h4>
+      <span class="tag">Microbiology</span><span class="tag">Biochemistry</span><span class="tag">Cell Biology</span><span class="tag">Molecular Bio</span><span class="tag">PAGE</span><span class="tag">HPLC</span><span class="tag">Vesicle prep</span><span class="tag">Plant Physiology</span>
+    </div>
+    <div class="skill-card">
+      <h4>Programming</h4>
+      <span class="tag">Python</span><span class="tag">C++</span><span class="tag">Arduino</span><span class="tag">LaTeX</span>
+    </div>
+    <div class="skill-card">
+      <h4>Astronomy</h4>
+      <span class="tag">6-inch telescope</span><span class="tag">8-inch telescope</span><span class="tag">11-inch telescope</span><span class="tag">Orbital mechanics</span>
+    </div>
+    <div class="skill-card">
+      <h4>Tools</h4>
+      <span class="tag">Word</span><span class="tag">PowerPoint</span><span class="tag">Excel</span><span class="tag">LaTeX</span>
+    </div>
+  </div>
+</section>
+
+<!-- WRITING -->
+<section id="writing">
+  <div class="section-label">Writing & Publications</div>
+  <div class="writing-card">
+    <div>
+      <h3>Origin of Life: From Earth to Cosmos</h3>
+      <p>An article exploring the scientific and philosophical dimensions of life's origins — from prebiotic chemistry on early Earth to the possibility of life across the cosmos.</p>
+      <div style="margin-top:10px">
+        <span class="tl-tag">Kshitij Magazine</span>
+        <span class="tl-tag">Science Writing</span>
+        <span class="tl-tag">Astrobiology</span>
+      </div>
+      <div style="margin-top:10px">
+        <!-- Replace # with the article link -->
+        <span class="tl-link-placeholder">🔗 Add article link here</span>
+      </div>
+    </div>
+    <div class="writing-badge">Article</div>
+  </div>
+  <p style="font-size:13.5px;color:#444;margin-top:1rem;">More writing coming soon.</p>
+</section>
+
+<!-- EXTRACURRICULAR -->
+<section id="extracurricular">
+  <div class="section-label">Extracurricular</div>
+  <p style="font-size:14.5px;color:#888;margin-bottom:2rem;line-height:1.8;">Beyond academics, I believe in learning by doing — whether that means representing my hostel as cultural secretary, running astronomy experiments at 2am, or trekking somewhere with no phone signal.</p>
+  <div class="ec-grid">
+
+    <div class="ec-card">
+      <!--
+        TO ADD A PHOTO to any card, replace the emoji div with:
+        <div class="ec-img" style="padding:0">
+          <img src="YOUR_PHOTO_URL" alt="description" style="width:100%;height:100%;object-fit:cover" />
+        </div>
+      -->
+      <div class="ec-img">🔭<div class="ec-img-placeholder">add photo</div></div>
+      <div class="ec-body">
+        <div class="ec-category">Astronomy Club</div>
+        <h3>Experiments Subcommittee Representative</h3>
+        <p>Designing and running hands-on astronomy experiments at NISER — from late-night telescope sessions to inter-college competitions.</p>
+        <div class="ec-date">2023 – present</div>
+      </div>
+    </div>
+
+    <div class="ec-card">
+      <div class="ec-img">🎭<div class="ec-img-placeholder">add photo</div></div>
+      <div class="ec-body">
+        <div class="ec-category">Student Leadership</div>
+        <h3>Hostel Cultural Secretary</h3>
+        <p>Organising cultural events, fests, and activities for the hostel community — bridging academics and student life.</p>
+        <div class="ec-date">2024 – present</div>
+      </div>
+    </div>
+
+    <div class="ec-card">
+      <div class="ec-img">🌿<div class="ec-img-placeholder">add photo</div></div>
+      <div class="ec-body">
+        <div class="ec-category">Clubs</div>
+        <h3>Oorna (Nature) Club & BioClub</h3>
+        <p>Active member working on nature conservation awareness and biology outreach at NISER campus.</p>
+        <div class="ec-date">2023 – present</div>
+      </div>
+    </div>
+
+    <div class="ec-card">
+      <div class="ec-img">🥾<div class="ec-img-placeholder">add photo</div></div>
+      <div class="ec-body">
+        <div class="ec-category">Personal</div>
+        <h3>Trekking & Outdoor Exploration</h3>
+        <p>I find clarity on trails. Trekking keeps me grounded while reminding me how vast and beautiful the natural world is.</p>
+        <div class="ec-date">Ongoing</div>
+      </div>
+    </div>
+
+    <div class="ec-card">
+      <div class="ec-img">🎵<div class="ec-img-placeholder">add photo</div></div>
+      <div class="ec-body">
+        <div class="ec-category">Music</div>
+        <h3>Flute</h3>
+        <p>Playing the flute is my meditative escape — a very different kind of wavelength from spectroscopy and cell biology.</p>
+        <div class="ec-date">Ongoing</div>
+      </div>
+    </div>
+
+    <div class="ec-card">
+      <div class="ec-img">♟️<div class="ec-img-placeholder">add photo</div></div>
+      <div class="ec-body">
+        <div class="ec-category">Sports</div>
+        <h3>Chess, Kabaddi & Badminton</h3>
+        <p>Active participant in college sports — chess for strategy, kabaddi and badminton to keep the body as active as the mind.</p>
+        <div class="ec-date">Ongoing</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="section-label">Achievements</div>
+  <ul class="achieve-list">
+    <li>
+      <div class="ach-num">01</div>
+      <div class="ach-text">Accepted to <strong>WISOL-26</strong> organised by the University of Pavia, Italy — an international winter school in science.</div>
+    </li>
+    <li>
+      <div class="ach-num">02</div>
+      <div class="ach-text"><strong>Top Two Experiment Winner</strong> at the IUCAA Pune Astronomy-themed Competition for estimating orbital periods of Jupiter's Galilean moons and verifying Kepler's third law.</div>
+    </li>
+    <li>
+      <div class="ach-num">03</div>
+      <div class="ach-text">Published an article in <strong>Kshitij Magazine</strong> — "Origin of Life: From Earth to Cosmos."</div>
+    </li>
+  </ul>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Contact</div>
+  <div class="contact-wrap">
+    <h2>Let's connect</h2>
+    <p>Whether you're a fellow researcher, a curious mind, or someone who wants to talk about Jupiter's moons at midnight — feel free to reach out.</p>
+    <div class="contact-chips">
+      <div class="chip">✉ kalelpratik.p@niser.ac.in</div>
+      <div class="chip">📞 +91 72489 05496</div>
+      <div class="chip">📍 NISER Bhubaneswar, Odisha</div>
+    </div>
+    <a class="btn btn-primary" href="mailto:kalelpratik.p@niser.ac.in">Send an email</a>
+  </div>
+</section>
+
+<footer>
+  Pratik Kalel · NISER Bhubaneswar · BS-MS Biology · 2026
+</footer>
+
+</body>
+</html>
